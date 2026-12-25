@@ -134,7 +134,7 @@ struct ExportSheet: View {
             let tempURL = FileManager.default.temporaryDirectory.appendingPathComponent(
                 "ScrollCap_\(Int(Date().timeIntervalSince1970)).\(self.selectedFormat.fileExtension)"
             )
-            try data.write(to: tempURL)
+            try data?.write(to: tempURL)
             AnalyticsManager.shared.track(.exportSaved(format: self.selectedFormat.fileExtension))
             self.dismiss()
         } catch {
