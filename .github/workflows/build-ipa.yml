@@ -1,0 +1,38 @@
+name: Build Unsigned IPA
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select Xcode
+        run: sudo xcode-select -s /Applications/Xcode_16.app/Contents/Developer
+      - name: Build unsigned
+        run: |
+          xcodebuild -project ScrollCap.xcodeproj -scheme ScrollCap \
+            -destination 'generic/platform=iOS' \
+            -configuration Release \
+            -derivedDataPath DerivedData \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
+      - name: Package IPA
+        run: |
+          APP=$(find DerivedData/Build/Products -maxdepth 2 -name '*.app' | head -1)
+          echo "APP=$APP"
+          ls -la "$APP"
+          mkdir -p Payload
+          cp -R "$APP" Payload/
+          zip -qry ScrollCap-unsigned.ipa Payload
+          ls -lh ScrollCap-unsigned.ipa
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ScrollCap-unsigned-ipa
+          path: ScrollCap-unsigned.ipa
