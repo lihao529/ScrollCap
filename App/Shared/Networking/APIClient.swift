@@ -237,3 +237,14 @@ private struct AnyEncodable: Encodable {
         try self.encodeClosure(encoder)
     }
 }
+
+
+extension NetworkClient {
+    func post<T: Decodable>(
+        _ type: T.Type,
+        url: URL,
+        body: any Encodable
+    ) async throws -> T {
+        try await post(type, url: url, body: body, headers: nil, config: .default)
+    }
+}
