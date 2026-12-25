@@ -6,7 +6,7 @@ workflows:
     scripts:
       - name: Build unsigned app
         script: |
-          xcodebuild -project ScrollCap.xcodeproj -scheme ScrollCap-iOS -destination 'generic/platform=iOS' -configuration Release -derivedDataPath DerivedData CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
+          xcodebuild -project ScrollCap.xcodeproj -scheme ScrollCap-iOS -destination 'generic/platform=iOS' -configuration Debug -derivedDataPath DerivedData CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO SWIFT_STRICT_CONCURRENCY=minimal build
       - name: Package IPA
         script: |
           APP=$(find DerivedData/Build/Products -maxdepth 2 -name '*.app' | head -1)
